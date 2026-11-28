@@ -88,3 +88,12 @@ if __name__ == "__main__":
     ax.set_xlabel("Fold"); ax.set_ylabel("AUC de validação"); ax.set_xticks(range(1, 6))
     ax.set_title("AUC de validação por fold (mesmos folds para todas)"); ax.legend(fontsize=8)
     fig.savefig(FIG / "comparacao_folds.png"); plt.close(fig)
+
+    # Boxplot da AUC de validação nos 5 folds, com baseline da idade como referência
+    tecn = list(zip(df["id"][2:], df["Técnica"][2:]))
+    fig, ax = plt.subplots(figsize=(7.5, 4))
+    ax.boxplot([load_json(n)["cv_val_auc_folds"] for n, _ in tecn], showmeans=True)
+    ax.set_xticks(range(1, len(tecn) + 1)); ax.set_xticklabels([lab for _, lab in tecn])
+    ax.set_ylabel("ROC AUC de validação (maior = melhor)")
+    ax.set_title("Distribuição da AUC de validação nos 5 folds (triângulo = média)")
+    fig.savefig(FIG / "comparacao_boxplot_folds.png"); plt.close(fig)

@@ -9,7 +9,7 @@
     "clf__alpha": 0.01
   },
   "n_configs_tested": 12,
-  "tuning_time_s": 144.5271747999941,
+  "tuning_time_s": 165.5689909000066,
   "cv_train_auc": 0.8980814015210866,
   "cv_val_auc": 0.8909824630003536,
   "cv_val_auc_std": 0.0020411720401092653,
@@ -21,8 +21,8 @@
     0.89138861688152
   ],
   "oof_auc": 0.8909119051414948,
-  "fit_time_dev_s": 19.481381700010388,
-  "predict_time_hold_s": 0.0585441000002902,
+  "fit_time_dev_s": 21.186135800002376,
+  "predict_time_hold_s": 0.06076599999505561,
   "dev_train_auc": 0.8981681702183535,
   "holdout_auc": 0.8915704921617714,
   "holdout_logloss": 0.31766277551651,

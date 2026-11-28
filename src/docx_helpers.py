@@ -9,12 +9,12 @@ class Report:
     def __init__(self):
         self.doc = Document()
         st = self.doc.styles["Normal"]
-        st.font.name = "Calibri"; st.font.size = Pt(11)
-        st.paragraph_format.space_after = Pt(6)
+        st.font.name = "Calibri"; st.font.size = Pt(10.5)
+        st.paragraph_format.space_after = Pt(4)
         st.paragraph_format.line_spacing = 1.15
         for s in self.doc.sections:
-            s.top_margin = s.bottom_margin = Cm(2.5)
-            s.left_margin = s.right_margin = Cm(2.5)
+            s.top_margin = s.bottom_margin = Cm(2.0)
+            s.left_margin = s.right_margin = Cm(2.0)
         self.nfig = 0
         self.ntab = 0
 

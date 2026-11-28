@@ -33,16 +33,22 @@ if __name__ == "__main__":
     # Curvas de perda por época do modelo escolhido (treinado no dev)
     clf = m_dev.named_steps["clf"]
     curves = pd.DataFrame({"epoca": range(1, clf.n_epochs_ + 1),
-                           "loss_treino": clf.train_loss_curve_, "loss_validacao": clf.val_loss_curve_})
+                           "loss_treino": clf.train_loss_curve_, "loss_validacao": clf.val_loss_curve_,
+                           "auc_treino": clf.train_auc_curve_, "auc_validacao": clf.val_auc_curve_})
     curves.to_csv(TAB / "mlp_curva_epocas.csv", index=False)
     out = load_json("mlp") | {"best_epoch": int(clf.best_epoch_), "n_epochs": int(clf.n_epochs_)}
     save_json(out, "mlp")
 
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(curves["epoca"], curves["loss_treino"], label="treino")
-    ax.plot(curves["epoca"], curves["loss_validacao"], label="validação interna (10% do dev)")
-    ax.axvline(clf.best_epoch_, ls="--", c="gray", label=f"melhor época ({clf.best_epoch_})")
-    ax.set_xlabel("Época"); ax.set_ylabel("Log loss (menor = melhor)")
-    ax.set_title("MLP escolhida: perda por época (early stopping, paciência = 10)")
-    ax.legend()
-    fig.savefig(FIG / "mlp_curvas_perda.png"); plt.close(fig)
+    # Perda (erro: menor = melhor) e métrica (AUC: maior = melhor) por época, treino x validação
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+    ax[0].plot(curves["epoca"], curves["loss_treino"], label="treino")
+    ax[0].plot(curves["epoca"], curves["loss_validacao"], label="validação interna (10% do dev)")
+    ax[0].set_ylabel("Log loss (menor = melhor)"); ax[0].set_title("Perda por época")
+    ax[1].plot(curves["epoca"], curves["auc_treino"], label="treino")
+    ax[1].plot(curves["epoca"], curves["auc_validacao"], label="validação interna (10% do dev)")
+    ax[1].set_ylabel("ROC AUC (maior = melhor)"); ax[1].set_title("Métrica oficial (AUC) por época")
+    for a_ in ax:
+        a_.axvline(clf.best_epoch_, ls="--", c="gray", label=f"melhor época ({clf.best_epoch_})")
+        a_.set_xlabel("Época"); a_.legend(fontsize=8)
+    fig.suptitle("MLP escolhida: early stopping pela log loss de validação (paciência = 10)")
+    fig.tight_layout(); fig.savefig(FIG / "mlp_curvas_perda.png"); plt.close(fig)
