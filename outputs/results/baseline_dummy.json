@@ -1,0 +1,33 @@
+{
+  "name": "baseline_dummy",
+  "label": "Baseline Dummy (prior)",
+  "notes": "",
+  "tuning_time_s": 3.9998849388211966e-07,
+  "cv_train_auc": 0.5,
+  "cv_val_auc": 0.5,
+  "cv_val_auc_std": 0.0,
+  "cv_val_auc_folds": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "oof_auc": 0.4999785231055589,
+  "fit_time_dev_s": 0.0030355999915627763,
+  "predict_time_hold_s": 0.0005485000001499429,
+  "dev_train_auc": 0.5,
+  "holdout_auc": 0.5,
+  "holdout_logloss": 0.5160576445102847,
+  "threshold_youden_oof": Infinity,
+  "holdout_confusion": [
+    [
+      26023,
+      0
+    ],
+    [
+      6984,
+      0
+    ]
+  ]
+}

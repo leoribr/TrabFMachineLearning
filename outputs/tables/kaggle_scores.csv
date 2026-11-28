@@ -1,0 +1,7 @@
+arquivo,descricao,data,status,public,private
+stacking.csv,Tentativa 4 - Stacking,2026-11-28 02:33:47.903000,SubmissionStatus.COMPLETE,0.88853,0.89268
+mlp.csv,Tentativa 3 - MLP,2026-11-28 02:33:43.757000,SubmissionStatus.COMPLETE,0.88620,0.89048
+lightgbm.csv,Tentativa 2 - LightGBM,2026-11-28 02:33:39.793000,SubmissionStatus.COMPLETE,0.88852,0.89263
+logreg.csv,Tentativa 1 - Regressao Logistica,2026-11-28 02:33:35.597000,SubmissionStatus.COMPLETE,0.87869,0.88193
+baseline_idade.csv,Baseline regra da idade,2026-11-28 02:33:31.443000,SubmissionStatus.COMPLETE,0.74098,0.75401
+baseline_dummy.csv,Baseline Dummy (prior),2026-11-28 02:33:27.410000,SubmissionStatus.COMPLETE,0.50000,0.50000

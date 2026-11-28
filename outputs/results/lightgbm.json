@@ -1,0 +1,43 @@
+{
+  "name": "lightgbm",
+  "label": "LightGBM",
+  "notes": "",
+  "best_params": {
+    "clf__subsample": 0.6,
+    "clf__reg_lambda": 1.0,
+    "clf__num_leaves": 15,
+    "clf__n_estimators": 1000,
+    "clf__min_child_samples": 50,
+    "clf__learning_rate": 0.02,
+    "clf__colsample_bytree": 1.0
+  },
+  "n_configs_tested": 30,
+  "tuning_time_s": 170.11831520000123,
+  "cv_train_auc": 0.9046848606647849,
+  "cv_val_auc": 0.8935085090935722,
+  "cv_val_auc_std": 0.002159723175988458,
+  "cv_val_auc_folds": [
+    0.8938272713312561,
+    0.8896257294617227,
+    0.8962611574296955,
+    0.8942593031807725,
+    0.8935690840644145
+  ],
+  "oof_auc": 0.8934942671695476,
+  "fit_time_dev_s": 2.470948699992732,
+  "predict_time_hold_s": 0.49696219999168534,
+  "dev_train_auc": 0.9035689643888889,
+  "holdout_auc": 0.8944609379164498,
+  "holdout_logloss": 0.31380418638849966,
+  "threshold_youden_oof": 0.20422461789046878,
+  "holdout_confusion": [
+    [
+      21423,
+      4600
+    ],
+    [
+      1380,
+      5604
+    ]
+  ]
+}

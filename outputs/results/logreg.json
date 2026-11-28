@@ -1,0 +1,38 @@
+{
+  "name": "logreg",
+  "label": "Regressão Logística",
+  "notes": "",
+  "best_params": {
+    "clf__C": 1.0,
+    "prep": "ColumnTransformer(transformers=[('num',\n                                 Pipeline(steps=[('splinetransformer',\n                                                  SplineTransformer(n_knots=8)),\n                                                 ('standardscaler',\n                                                  StandardScaler())]),\n                                 ['CreditScore', 'Age', 'Tenure', 'Balance',\n                                  'EstimatedSalary']),\n                                ('cat',\n                                 OneHotEncoder(drop='if_binary',\n                                               handle_unknown='ignore'),\n                                 ['Geography', 'Gender', 'NumOfProducts']),\n                                ('bin', 'passthrough',\n                                 ['HasCrCard', 'IsActiveMember',\n                                  'BalanceZero']),\n                                ('sur',\n                                 Pipeline(steps=[('targetencoder',\n                                                  TargetEncoder(random_state=42,\n                                                                target_type='binary')),\n                                                 ('standardscaler',\n                                                  StandardScaler())]),\n                                 ['Surname'])],\n                  verbose_feature_names_out=False)"
+  },
+  "n_configs_tested": 15,
+  "tuning_time_s": 28.110023799992632,
+  "cv_train_auc": 0.8886450021765283,
+  "cv_val_auc": 0.8830968741687693,
+  "cv_val_auc_std": 0.002593493330133541,
+  "cv_val_auc_folds": [
+    0.8845098997873172,
+    0.8780924994152889,
+    0.8855257501738928,
+    0.8835900208413424,
+    0.8837662006260055
+  ],
+  "oof_auc": 0.8830853692661141,
+  "fit_time_dev_s": 0.8248114000016358,
+  "predict_time_hold_s": 0.07917749999614898,
+  "dev_train_auc": 0.8883297903656131,
+  "holdout_auc": 0.8837972006788075,
+  "holdout_logloss": 0.32593469791815544,
+  "threshold_youden_oof": 0.2175683966458234,
+  "holdout_confusion": [
+    [
+      21354,
+      4669
+    ],
+    [
+      1444,
+      5540
+    ]
+  ]
+}
