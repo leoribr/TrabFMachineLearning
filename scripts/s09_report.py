@@ -25,7 +25,7 @@ IMG = ROOT / "report" / "img"
 FIGS = ["eda_alvo", "eda_numericas", "eda_categoricas", "eda_idade_saldo",
         "logreg_coef", "roc_logreg", "lgbm_imp", "lgbm_curva", "roc_lgbm", "mlp_curvas", "roc_mlp",
         "comp_zoom", "comp_box",
-        "kaggle_1", "kaggle_2", "comp_barras", "comp_folds", "roc_stack", "comp_roc", "eda_corr"]
+        "kaggle_1", "kaggle_2", "kaggle_3", "comp_barras", "comp_folds", "roc_stack", "comp_roc", "eda_corr"]
 TABS = ["ident", "dicionario", "achados", "prep", "ambiente", "res_logreg", "res_lgbm", "res_mlp", "res_stack",
         "comparacao", "qualitativa", "por_classe", "kaggle_api", "codigo", "espaco_busca", "grade_lr"]
 
@@ -596,12 +596,15 @@ for ref in [
 rep.page_break()
 rep.h("Apêndice A. Comprovantes de submissão", 1)
 rep.p("Página My Submissions do desafio, na conta guirodolfo, com as seis submissões tardias, suas descrições e as "
-      f"pontuações privada e pública ({F('kaggle_1')} e {F('kaggle_2')}). A {T('kaggle_api')} traz os mesmos dados, com "
+      f"pontuações privada e pública ({F('kaggle_1')} e {F('kaggle_2')}). A {F('kaggle_3')} mostra a mesma página com o "
+      f"menu da conta aberto, identificando o usuário logado. A {T('kaggle_api')} traz os mesmos dados, com "
       "data e hora, obtidos pela API do Kaggle (scripts/s07_kaggle.py).")
 fig("kaggle_1", IMG / "kaggle_submissions_1.png", "Página My Submissions do desafio (conta guirodolfo), parte superior.", 16)
 fig("kaggle_2", IMG / "kaggle_submissions_2.png", "Página My Submissions com as seis submissões e as pontuações "
     "privada e pública.", 16)
-kk = ks[["arquivo", "descricao", "data", "public", "private"]].copy()
+fig("kaggle_3", IMG / "kaggle_submissions_3.png", "Página My Submissions com o menu da conta aberto, mostrando o "
+    "usuário logado (Guilherme, conta guirodolfo) e as seis submissões.", 16)
+kk =ks[["arquivo", "descricao", "data", "public", "private"]].copy()
 kk["data"] = kk["data"].map(lambda s: to_brt(s).strftime("%d/%m/%Y %H:%M"))
 kk["public"] = kk["public"].map(lambda v: fmt(v, 5)); kk["private"] = kk["private"].map(lambda v: fmt(v, 5))
 kk.columns = ["Arquivo", "Descrição", "Data (horário de Brasília)", "Público", "Privado"]
