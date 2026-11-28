@@ -40,7 +40,6 @@ python run_all.py                       # s00 a s06 e s08 (cerca de 10 min numa 
 python -m scripts.s07_kaggle submit     # envia os 6 arquivos de submissions/ ao Kaggle
 python -m scripts.s07_kaggle scores     # baixa as pontuações pública e privada
 python -m scripts.s08_compare           # refaz a tabela e os gráficos com as notas do Kaggle
-python -m scripts.s09_report            # gera report/ML_Kaggle_Rodolfo_Ribeiro.docx a partir dos resultados
 ```
 
 Cada script também pode ser rodado sozinho (`python -m scripts.s03_logreg`, por exemplo), desde
@@ -51,10 +50,15 @@ use `set PYTHONIOENCODING=utf-8`.
 
 ```
 src/        config (caminhos, semente), dados/protocolo, pré-processadores, avaliação, MLP
-scripts/    s00 download · s01 EDA · s02-s06 tentativas · s07 Kaggle · s08 comparação · s09 relatório
-outputs/    figures/ (PNG) · tables/ (CSV) · results/ (métricas JSON e predições .npy)
-submissions/ arquivos .csv enviados ao Kaggle
-report/     relatório (.docx gerado por s09 e .pdf) e roteiro do vídeo
+scripts/    s00 download · s01 EDA · s02-s06 tentativas · s07 Kaggle · s08 comparação
+```
+
+As pastas abaixo não estão no repositório; são criadas ao executar o código:
+
+```
+data/        train.csv e test.csv do desafio
+outputs/     figures/ (PNG) · tables/ (CSV) · results/ (métricas JSON e predições .npy)
+submissions/ os seis arquivos .csv enviados ao Kaggle
 ```
 
 ## Resultados (ROC AUC)
@@ -68,7 +72,7 @@ report/     relatório (.docx gerado por s09 e .pdf) e roteiro do vídeo
 | MLP | 0,8981 | 0,8910 | 0,8916 | 0,88620 | 0,89048 |
 | Stacking | 0,8936 | 0,8936 | 0,8945 | 0,88853 | 0,89268 |
 
-Os números completos estão em `outputs/tables/comparacao.csv`.
+Os números completos ficam em `outputs/tables/comparacao.csv`, gerado por `s08_compare`.
 
 ## Código de terceiros
 Nenhum notebook público foi copiado. O projeto usa apenas as bibliotecas listadas em `requirements.txt`.
@@ -76,4 +80,4 @@ Nenhum notebook público foi copiado. O projeto usa apenas as bibliotecas listad
 ## Reprodutibilidade
 - Semente fixa (`SEED = 42`) na divisão, nos folds, nas buscas e nos modelos.
 - Versões fixas em `requirements.txt` (Python 3.11).
-- Todos os números do relatório vêm de `outputs/results/*.json` e `outputs/tables/*.csv`.
+- Todos os números do relatório são gerados pelo código em `outputs/results/*.json` e `outputs/tables/*.csv`.

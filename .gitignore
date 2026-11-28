@@ -4,3 +4,11 @@ __pycache__/
 *.pyc
 kaggle.json
 ~$*
+
+# gerados ao rodar o código
+outputs/
+submissions/
+# relatório, roteiro do vídeo e ferramentas de geração do relatório (entregues pelo Moodle, não no repositório)
+report/
+scripts/s09_report.py
+src/docx_helpers.py

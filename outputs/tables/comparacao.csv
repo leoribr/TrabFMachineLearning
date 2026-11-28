@@ -1,7 +1,0 @@
-id,Técnica,AUC treino (CV),AUC validação (CV),DP validação,AUC holdout,Log loss holdout,Tempo de ajuste (s),Tempo de treino (s),Configurações testadas,Gap treino-validação,Kaggle público,Kaggle privado
-baseline_dummy,Baseline Dummy (prior),0.5,0.5,0.0,0.5,0.51606,0.0,0.00304,,0.0,0.5,0.5
-baseline_idade,Baseline: regra da idade,0.75074,0.75074,0.00377,0.74933,0.47805,0.0,0.02352,,0.0,0.74098,0.75401
-logreg,Regressão Logística,0.88865,0.8831,0.00259,0.8838,0.32593,28.11002,0.82481,15.0,0.00555,0.87869,0.88193
-lightgbm,LightGBM,0.90468,0.89351,0.00216,0.89446,0.3138,170.11832,2.47095,30.0,0.01118,0.88852,0.89263
-mlp,Rede Neural (MLP),0.89808,0.89098,0.00204,0.89157,0.31766,165.56899,21.18614,12.0,0.0071,0.8862,0.89048
-stacking,Stacking,0.8936,0.8936,0.00212,0.89449,0.31372,0.0,,,-0.0,0.88853,0.89268
