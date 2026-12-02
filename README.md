@@ -49,17 +49,15 @@ use `set PYTHONIOENCODING=utf-8`.
 ## Estrutura
 
 ```
-src/        config (caminhos, semente), dados/protocolo, pré-processadores, avaliação, MLP
-scripts/    s00 download · s01 EDA · s02-s06 tentativas · s07 Kaggle · s08 comparação
-```
-
-As pastas abaixo não estão no repositório; são criadas ao executar o código:
-
-```
-data/        train.csv e test.csv do desafio
+src/         config (caminhos, semente), dados/protocolo, pré-processadores, avaliação, MLP
+scripts/     s00 download · s01 EDA · s02-s06 tentativas · s07 Kaggle · s08 comparação
 outputs/     figures/ (PNG) · tables/ (CSV) · results/ (métricas JSON e predições .npy)
 submissions/ os seis arquivos .csv enviados ao Kaggle
 ```
+
+As pastas `outputs/` e `submissions/` trazem os resultados da execução usada no relatório, para
+conferir os números sem rodar tudo de novo; executar o código recria as duas. A pasta `data/`
+(train.csv e test.csv do desafio) não está no repositório.
 
 ## Resultados (ROC AUC)
 

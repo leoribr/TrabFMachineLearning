@@ -1,0 +1,33 @@
+{
+  "name": "baseline_idade",
+  "label": "Baseline: regra da idade",
+  "notes": "",
+  "tuning_time_s": 5.999900167807937e-07,
+  "cv_train_auc": 0.7507430240130907,
+  "cv_val_auc": 0.7507389848481336,
+  "cv_val_auc_std": 0.003772639964752046,
+  "cv_val_auc_folds": [
+    0.746198678247233,
+    0.7474965955759474,
+    0.7568013401339312,
+    0.7525490635100633,
+    0.7506492467734935
+  ],
+  "oof_auc": 0.7507432933287,
+  "fit_time_dev_s": 0.02351980000094045,
+  "predict_time_hold_s": 0.0007253999938257039,
+  "dev_train_auc": 0.7507432933287,
+  "holdout_auc": 0.7493267476532678,
+  "holdout_logloss": 0.4780535418479272,
+  "threshold_youden_oof": 0.2972972972972933,
+  "holdout_confusion": [
+    [
+      18899,
+      7124
+    ],
+    [
+      2175,
+      4809
+    ]
+  ]
+}

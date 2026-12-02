@@ -1,0 +1,36 @@
+{
+  "name": "stacking",
+  "label": "Stacking",
+  "meta_coef": {
+    "logreg": -0.0179,
+    "lightgbm": 0.8301,
+    "mlp": 0.1973
+  },
+  "cv_train_auc": 0.8935968637944047,
+  "cv_val_auc": 0.8936004939586649,
+  "cv_val_auc_std": 0.0021178558846908155,
+  "cv_val_auc_folds": [
+    0.8938924130479287,
+    0.8897827684497194,
+    0.8962933472212566,
+    0.8943067624888438,
+    0.893727178585576
+  ],
+  "oof_auc": 0.8935748767075672,
+  "dev_train_auc": 0.8935942837677682,
+  "holdout_auc": 0.8944858629992438,
+  "holdout_logloss": 0.3137231611746535,
+  "holdout_auc_media_simples": 0.8930302436662889,
+  "threshold_youden_oof": 0.20658603298496614,
+  "tuning_time_s": 0.0,
+  "holdout_confusion": [
+    [
+      21492,
+      4531
+    ],
+    [
+      1403,
+      5581
+    ]
+  ]
+}

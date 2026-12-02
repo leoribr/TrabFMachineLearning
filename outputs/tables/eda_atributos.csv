@@ -1,0 +1,15 @@
+,tipo,ausentes_treino,ausentes_teste,valores_distintos,exemplo
+id,int64,0,0,165034,0
+CustomerId,int64,0,0,23221,15674932
+Surname,str,0,0,2797,Okwudilichukwu
+CreditScore,int64,0,0,457,668
+Geography,str,0,0,3,France
+Gender,str,0,0,2,Male
+Age,float64,0,0,71,33.0
+Tenure,int64,0,0,11,3
+Balance,float64,0,0,30075,0.0
+NumOfProducts,int64,0,0,4,2
+HasCrCard,float64,0,0,2,1.0
+IsActiveMember,float64,0,0,2,0.0
+EstimatedSalary,float64,0,0,55298,181449.97
+Exited,int64,0,110023,2,0
